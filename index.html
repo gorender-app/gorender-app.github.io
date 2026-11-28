@@ -390,6 +390,9 @@ a.file:hover { border-color: var(--dim); }
 .outro h2 { font-size: clamp(2.2rem, 5.6vw, 4.2rem); font-weight: 800; margin-top: 28px; }
 .outro p { color: var(--muted); margin-top: 10px; }
 .outro .cta { justify-content: center; margin-top: 32px; }
+.contact { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; margin-top: 22px; color: var(--muted); font-size: .95rem; }
+.contact .lucide { color: var(--c2); }
+.contact .phone { font-family: var(--font-mono); font-size: .9rem; color: var(--fg); user-select: all; }
 footer { position: relative; z-index: 2; padding-block: 32px; border-top: 1px solid var(--line); color: var(--dim); font-size: .85rem; }
 footer .wrap { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; }
 
@@ -544,7 +547,12 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space
       <div class="cta rv">
         <a class="btn btn-primary" data-dl="win" href="https://github.com/Gomaaahmed/gom3a-edit-flow-releases/releases/latest"><i data-lucide="monitor"></i><span data-t="win">ويندوز</span> <small data-ver>v0.73.2</small></a>
         <a class="btn btn-ghost" data-dl="mac" href="https://github.com/Gomaaahmed/gom3a-edit-flow-releases/releases/latest"><i data-lucide="apple"></i><span data-t="mac">ماك</span> <small data-ver>v0.73.2</small></a>
-        <a class="btn btn-ghost" data-contact href="#" target="_blank" rel="noopener" hidden><i data-lucide="send"></i><span data-t="contact">كلّمنا على تليجرام</span></a>
+      </div>
+      <div class="contact rv">
+        <span data-t="contactH">للتواصل</span>
+        <a class="btn btn-ghost btn-sm" href="https://wa.me/201141532199" target="_blank" rel="noopener"><i data-lucide="message-circle"></i><span data-t="wa">واتساب</span></a>
+        <a class="btn btn-ghost btn-sm" href="https://t.me/+201141532199" target="_blank" rel="noopener"><i data-lucide="send"></i><span data-t="tg">تليجرام</span></a>
+        <span class="phone ltr">+20 114 153 2199</span>
       </div>
     </div>
   </section>
@@ -553,7 +561,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space
 <footer>
   <div class="wrap">
     <span data-t="rights">© 2026 GoRender. كل الحقوق محفوظة.</span>
-    <a data-contact href="#" target="_blank" rel="noopener" hidden><span data-t="contact">كلّمنا على تليجرام</span></a>
+    <span class="ltr"><a href="https://wa.me/201141532199" target="_blank" rel="noopener">WhatsApp</a> · <a href="https://t.me/+201141532199" target="_blank" rel="noopener">Telegram</a> · +20 114 153 2199</span>
     <span class="ltr">Adobe Premiere Pro · Windows · macOS</span>
   </div>
 </footer>
@@ -572,12 +580,8 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space
   function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
-  // Telegram link for "contact us". Leave empty to hide the buttons.
-  var CONTACT_URL = 'https://t.me/gorender_gom3a_bot';
-  if (CONTACT_URL) document.querySelectorAll('[data-contact]').forEach(function (a) { a.href = CONTACT_URL; a.hidden = false; });
-
   var T = {
-    contact: ['كلّمنا على تليجرام', 'Message us on Telegram'],
+    contactH: ['للتواصل', 'Contact'], wa: ['واتساب', 'WhatsApp'], tg: ['تليجرام', 'Telegram'],
     navPrem: ['جوه بريمير', 'Inside Premiere'], navTools: ['الأدوات', 'Tools'], navInstall: ['التثبيت', 'Install'], dl: ['نزّل', 'Download'],
     eyebrow: ['إضافة لأدوبي بريمير برو', 'Extension for Adobe Premiere Pro'],
     heroSub: ['٣٠ أداة جوه بريمير برو، شغالة بسلاسة ونتيجتها على التايم لاين على طول.', '30 tools inside Premiere Pro. Smooth, fast, and straight onto your timeline.'],
