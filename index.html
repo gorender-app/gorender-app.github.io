@@ -117,7 +117,7 @@ html.lenis, html.lenis body { height: auto; }
 .hero-in { position: relative; display: grid; justify-items: center; gap: 18px; }
 .eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: .85rem; color: var(--muted); padding: 5px 14px 5px 6px; border: 1px solid var(--line); border-radius: 99px; background: color-mix(in srgb, var(--panel) 80%, transparent); }
 .eyebrow svg { width: 24px; height: 24px; }
-.hero h1 { font-size: clamp(2.4rem, 6.4vw, 5.2rem); font-weight: 700; max-width: 16ch; line-height: 1.25; }
+.hero h1 { font-size: clamp(2.2rem, 5.6vw, 4.6rem); font-weight: 700; max-width: 18ch; line-height: 1.3; }
 .hero h1 .kw { font-weight: 200; display: inline-block; white-space: nowrap; }
 :root[lang="en"] .hero h1 .kw { font-style: italic; transition: letter-spacing .9s var(--ease); }
 :root[lang="en"] .hero h1:hover .kw { letter-spacing: .08em; }
@@ -445,7 +445,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space
   <section class="hero" id="hero">
     <div class="wrap hero-in">
       <span class="eyebrow rise" style="--d:.05s"><svg viewBox="0 0 386 386" aria-hidden="true"><circle cx="193" cy="193" r="193" fill="#1b1b1c"/><g fill="#efefef"><rect x="140" y="128" width="47" height="26" rx="13"/><rect x="202" y="128" width="56" height="26" rx="13"/><rect x="155" y="165" width="32" height="26" rx="13"/><rect x="202" y="165" width="91" height="26" rx="13"/><rect x="95" y="202" width="92" height="26" rx="13"/><rect x="202" y="202" width="45" height="26" rx="13"/><rect x="127" y="239" width="60" height="26" rx="13"/><rect x="202" y="239" width="72" height="26" rx="13"/><rect x="192" y="104" width="5" height="183" rx="2.5"/><path d="M194.5 86 L206 108 L183 108 Z"/></g></svg><span data-t="eyebrow">إضافة لأدوبي بريمير برو</span> · <span class="ltr" data-ver>v0.73.2</span></span>
-      <h1 class="rise" style="--d:.15s" data-th="heroH" id="hero-h">المونتاج بقى <span class="kw">أسرع</span> بكتير.</h1>
+      <h1 class="rise" style="--d:.15s" data-th="heroH" id="hero-h">وقت أقل على التايم لاين، ووقت أكتر <span class="kw">للإبداع</span>.</h1>
       <p class="sub rise" style="--d:.3s" data-t="heroSub">٣٠ أداة جوه بريمير برو، شغالة بسلاسة ونتيجتها على التايم لاين على طول.</p>
       <div class="cta rise" style="--d:.45s">
         <a class="btn btn-primary" data-dl="win" href="https://github.com/Gomaaahmed/gom3a-edit-flow-releases/releases/latest"><i data-lucide="monitor"></i><span data-t="win">ويندوز</span> <small data-ver>v0.73.2</small></a>
@@ -593,7 +593,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space
     eyebrow: ['إضافة لأدوبي بريمير برو', 'Extension for Adobe Premiere Pro'],
     heroSub: ['٣٠ أداة جوه بريمير برو، شغالة بسلاسة ونتيجتها على التايم لاين على طول.', '30 tools inside Premiere Pro. Smooth, fast, and straight onto your timeline.'],
     win: ['ويندوز', 'Windows'], mac: ['ماك', 'Mac'],
-    heroH: ['المونتاج بقى <span class="kw">أسرع</span> بكتير.', 'Editing just got <span class="kw">faster</span>.'],
+    heroH: ['وقت أقل على التايم لاين، ووقت أكتر <span class="kw">للإبداع</span>.', 'Less time on the timeline. More time to <span class="kw">create</span>.'],
     tlHint: ['حرّك الماوس على التايم لاين، أو اسحبه بإيدك', 'Move over the timeline to scrub, or drag it'],
     premH: ['شغـالة جوه بريمير، بسلاسة.', 'Runs inside Premiere. Smoothly.'],
     premP: ['GoRender بتتفتح كبانل جنب التايم لاين. مفيش برنامج تاني تفتحه، ولا ملفات ترفعها، ولا export وimport.', 'GoRender opens as a panel next to your timeline. No second app, no uploads, no export and re-import.'],
@@ -766,14 +766,14 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space
     var kw = document.querySelector('#hero-h .kw');
     if (!kw || lang === 'en') return;
     clearInterval(stTimer);
-    if (reduce) { kw.textContent = 'أس' + new Array(8).join('\u0640') + 'رع'; return; }
+    if (reduce) { kw.textContent = 'للإب' + new Array(8).join('\u0640') + 'داع'; return; }
     var K = '\u0640', MAX = 7;
-    kw.textContent = 'أس' + new Array(MAX + 1).join(K) + 'رع';
+    kw.textContent = 'للإب' + new Array(MAX + 1).join(K) + 'داع';
     kw.style.minWidth = kw.getBoundingClientRect().width + 'px';
     var n = 0;
-    kw.textContent = 'أسرع';
+    kw.textContent = 'للإبداع';
     stTimer = setInterval(function () {
-      n++; kw.textContent = 'أس' + new Array(n + 1).join(K) + 'رع';
+      n++; kw.textContent = 'للإب' + new Array(n + 1).join(K) + 'داع';
       if (n >= MAX) clearInterval(stTimer);
     }, 70);
   }
