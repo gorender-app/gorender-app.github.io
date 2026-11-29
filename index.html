@@ -26,12 +26,16 @@
   --mon-line: #2a3042;
   --mon-fg: #e9ecf4;
   --cap: #1b1b1c;
+  --accent: #1f7ae0;
+  --accent-soft: rgba(31, 122, 224, .12);
   --shadow: 0 1px 2px rgba(20,22,29,.04), 0 12px 32px -12px rgba(20,22,29,.14);
-  --c1: #8f7cf8;
-  --c2: #1fb3a2;
-  --c3: #f2a93b;
-  --c4: #ec5f8c;
-  --c5: #4d8df6;
+  /* Premiere label colours (approximate) */
+  --c1: #9b8bf0; /* Violet */
+  --c2: #2bc0a6; /* Caribbean */
+  --c3: #f0a33a; /* Mango */
+  --c4: #e46a9a; /* Rose */
+  --c5: #3fa6e6; /* Cerulean */
+  --c6: #5f9e4e; /* Forest */
   --font-display: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, system-ui, sans-serif;
   --font-body: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
@@ -39,20 +43,23 @@
   --ease: cubic-bezier(.22, 1, .36, 1);
 }
 :root[data-theme="dark"] {
-  --bg: #0f1322;
-  --bg-2: #141a2d;
-  --panel: #161c30;
-  --panel-2: #1b2238;
-  --line: #283049;
-  --fg: #eef0f6;
-  --muted: #9aa2b8;
-  --dim: #646c84;
-  --mon: #0a0d17;
-  --mon-2: #121726;
-  --mon-line: #232a40;
-  --mon-fg: #e9ecf4;
-  --cap: #e3e7f1;
-  --shadow: 0 1px 2px rgba(0,0,0,.2), 0 18px 40px -16px rgba(0,0,0,.6);
+  /* Premiere workspace greys */
+  --bg: #1d1d1d;
+  --bg-2: #262626;
+  --panel: #232323;
+  --panel-2: #2b2b2b;
+  --line: #353535;
+  --fg: #e8e8e8;
+  --muted: #a3a3a3;
+  --dim: #6f6f6f;
+  --mon: #141414;
+  --mon-2: #1b1b1b;
+  --mon-line: #2f2f2f;
+  --mon-fg: #e8e8e8;
+  --cap: #d9d9d9;
+  --accent: #2d8ceb;
+  --accent-soft: rgba(45, 140, 235, .16);
+  --shadow: 0 1px 2px rgba(0,0,0,.25), 0 18px 40px -16px rgba(0,0,0,.65);
   color-scheme: dark;
 }
 *, *::before, *::after { box-sizing: border-box; }
@@ -70,7 +77,7 @@ body {
 :root[lang="en"] body { direction: ltr; }
 body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--bg); }
 a { color: inherit; }
-:focus-visible { outline: 2px solid var(--c5); outline-offset: 3px; border-radius: 8px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
 .wrap { width: 100%; max-width: 1200px; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 h1, h2, h3 { font-family: var(--font-display); line-height: 1.2; text-wrap: balance; margin: 0; }
 p { margin: 0; }
@@ -98,7 +105,7 @@ html.lenis, html.lenis body { height: auto; }
 .btn { position: relative; display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 500; font-size: 1rem; padding: 14px 24px; border-radius: 999px; text-decoration: none; border: 1px solid transparent; cursor: pointer; overflow: hidden; isolation: isolate; transition: transform .45s var(--ease), border-color .25s, box-shadow .4s; }
 .btn:hover { transform: translateY(-2px); }
 .btn .lucide { font-size: 1.15em; }
-.btn-primary { background: var(--fg); color: var(--bg); box-shadow: 0 10px 30px -10px color-mix(in srgb, var(--fg) 50%, transparent); }
+.btn-primary { background: var(--accent); color: #fff; box-shadow: 0 10px 30px -10px color-mix(in srgb, var(--accent) 70%, transparent); }
 .btn-primary::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,.35) 50%, transparent 70%); transform: translateX(-120%); transition: transform .9s var(--ease); }
 .btn-primary:hover::after { transform: translateX(120%); }
 .btn-ghost { background: var(--panel); border-color: var(--line); color: var(--fg); }
@@ -111,13 +118,12 @@ html.lenis, html.lenis body { height: auto; }
 /* ---------- timeline hero ---------- */
 .hero { position: relative; z-index: 2; padding-top: calc(env(safe-area-inset-top, 0px) + 128px); padding-bottom: 36px; text-align: center; overflow: hidden; margin-top: calc(-1 * env(safe-area-inset-top, 0px)); }
 .hero::before { content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: radial-gradient(40% 35% at 25% 20%, color-mix(in srgb, var(--c1) 14%, transparent), transparent 70%),
-              radial-gradient(35% 30% at 78% 30%, color-mix(in srgb, var(--c2) 12%, transparent), transparent 70%),
-              radial-gradient(40% 30% at 50% 95%, color-mix(in srgb, var(--c3) 12%, transparent), transparent 70%); }
+  background: radial-gradient(45% 40% at 50% 15%, var(--accent-soft), transparent 70%),
+              radial-gradient(50% 30% at 50% 100%, var(--accent-soft), transparent 70%); }
 .hero-in { position: relative; display: grid; justify-items: center; gap: 18px; }
 .eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: .85rem; color: var(--muted); padding: 5px 14px 5px 6px; border: 1px solid var(--line); border-radius: 99px; background: color-mix(in srgb, var(--panel) 80%, transparent); }
 .eyebrow svg { width: 24px; height: 24px; }
-.hero h1 { font-size: clamp(2.4rem, 6.4vw, 5.2rem); font-weight: 700; max-width: 16ch; line-height: 1.25; }
+.hero h1 { font-size: clamp(2.2rem, 5.6vw, 4.6rem); font-weight: 700; max-width: 18ch; line-height: 1.3; }
 .hero h1 .kw { font-weight: 200; display: inline-block; white-space: nowrap; }
 :root[lang="en"] .hero h1 .kw { font-style: italic; transition: letter-spacing .9s var(--ease); }
 :root[lang="en"] .hero h1:hover .kw { letter-spacing: .08em; }
@@ -135,8 +141,8 @@ html.lenis, html.lenis body { height: auto; }
 .cap::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--k); opacity: 0; transition: opacity .25s; }
 .cap.hit { transform: scaleY(1.18); box-shadow: 0 8px 22px -8px var(--k); }
 .cap.hit::after { opacity: 1; }
-.tph { position: absolute; top: 30px; bottom: 34px; width: 2px; margin-left: -1px; background: var(--fg); border-radius: 2px; z-index: 3; pointer-events: none; }
-.tph::before { content: ""; position: absolute; top: -2px; left: 50%; width: 16px; height: 13px; transform: translateX(-50%); background: var(--fg); clip-path: polygon(0 0, 100% 0, 100% 55%, 50% 100%, 0 55%); }
+.tph { position: absolute; top: 30px; bottom: 34px; width: 2px; margin-left: -1px; background: var(--accent); border-radius: 2px; z-index: 3; pointer-events: none; }
+.tph::before { content: ""; position: absolute; top: -2px; left: 50%; width: 16px; height: 13px; transform: translateX(-50%); background: var(--accent); clip-path: polygon(0 0, 100% 0, 100% 55%, 50% 100%, 0 55%); }
 .tph .tc { position: absolute; top: -24px; left: 50%; transform: translateX(-50%); font-family: var(--font-mono); font-size: .7rem; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .tph .chip { position: absolute; bottom: -28px; left: 50%; transform: translateX(-50%) translateY(4px); padding: 3px 12px; border-radius: 99px; background: var(--k, var(--fg)); color: #fff; font-family: var(--font-display); font-weight: 500; font-size: .8rem; white-space: nowrap; unicode-bidi: plaintext; opacity: 0; transition: opacity .2s, transform .3s var(--ease), background .2s; }
 .tph .chip.on { opacity: 1; transform: translateX(-50%); }
@@ -167,7 +173,7 @@ section { position: relative; z-index: 2; padding-block: 100px; }
 .prem { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; align-items: center; }
 .points { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; }
 .points li { display: flex; gap: 14px; }
-.points .ic { flex: none; width: 44px; height: 44px; border-radius: 13px; display: grid; place-items: center; font-size: 1.2rem; color: #fff; background: var(--k); box-shadow: 0 8px 20px -8px var(--k); }
+.points .ic { flex: none; width: 44px; height: 44px; border-radius: 13px; display: grid; place-items: center; font-size: 1.2rem; color: #fff; background: var(--accent); box-shadow: 0 8px 20px -8px var(--accent); }
 .points b { display: block; font-family: var(--font-display); font-weight: 500; font-size: 1.05rem; }
 .points span { color: var(--muted); font-size: .94rem; }
 .suite { direction: ltr; background: var(--mon); border-radius: 16px; border: 1px solid var(--mon-line); box-shadow: 0 40px 80px -30px rgba(15,19,34,.55); overflow: hidden; color: var(--mon-fg); font-family: var(--font-mono); font-size: .62rem; transform: perspective(1600px) rotateY(var(--sy, -8deg)) rotateX(var(--sx, 4deg)); transition: transform .9s var(--ease); }
@@ -185,7 +191,7 @@ section { position: relative; z-index: 2; padding-block: 100px; }
 .gpanel .ph { display: flex; align-items: center; gap: 6px; color: #fff; font-family: var(--font-display); font-size: .72rem; font-weight: 500; padding-bottom: 6px; border-bottom: 1px solid var(--mon-line); }
 .gpanel .ph svg { width: 16px; height: 16px; }
 .gbtn { display: flex; align-items: center; gap: 6px; padding: 6px 8px; border-radius: 6px; background: rgba(255,255,255,.04); border: 1px solid var(--mon-line); color: #c5cbdb; font-family: var(--font-body); font-size: .66rem; }
-.gbtn .lucide { color: var(--k); font-size: .8rem; }
+.gbtn .lucide { color: #2d8ceb; font-size: .8rem; }
 .gbtn.hot { animation: hot 3.6s infinite; }
 @keyframes hot { 0%, 18% { background: rgba(255,255,255,.04); border-color: var(--mon-line); } 22%, 40% { background: color-mix(in srgb, var(--c3) 25%, transparent); border-color: var(--c3); color: #fff; } 60%, 100% { background: rgba(255,255,255,.04); border-color: var(--mon-line); } }
 .tline { padding: 10px 12px; display: grid; gap: 4px; position: relative; }
@@ -202,7 +208,7 @@ section { position: relative; z-index: 2; padding-block: 100px; }
 .filters button { font: inherit; font-size: .92rem; display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 99px; border: 1px solid var(--line); background: var(--panel); color: var(--muted); cursor: pointer; transition: all .35s var(--ease); }
 .filters button .lucide { color: var(--k, currentColor); }
 .filters button:hover { color: var(--fg); border-color: var(--dim); }
-.filters button[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.filters button[aria-pressed="true"] { background: var(--accent); color: #fff; border-color: var(--accent); }
 .filters button[aria-pressed="true"] .lucide { color: inherit; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 16px; }
 .tile { --rx: 0deg; --ry: 0deg; position: relative; padding: 12px 12px 18px; border-radius: var(--radius); background: var(--panel); border: 1px solid var(--line); box-shadow: var(--shadow); display: grid; gap: 12px; align-content: start; min-width: 0; transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)); transition: transform .5s var(--ease), border-color .3s; }
@@ -366,18 +372,18 @@ section { position: relative; z-index: 2; padding-block: 100px; }
 /* ---------- install ---------- */
 .os-tabs { position: relative; display: inline-flex; gap: 4px; padding: 4px; background: var(--panel); border: 1px solid var(--line); border-radius: 999px; margin-bottom: 28px; box-shadow: var(--shadow); }
 .os-tabs button { position: relative; z-index: 1; font: inherit; font-family: var(--font-display); font-weight: 500; color: var(--muted); background: transparent; border: 0; padding: 9px 22px; border-radius: 999px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: color .4s var(--ease); }
-.os-tabs button[aria-selected="true"] { color: var(--bg); }
-.os-tabs .thumb { position: absolute; top: 4px; bottom: 4px; border-radius: 999px; background: var(--fg); transition: all .5s var(--ease); }
+.os-tabs button[aria-selected="true"] { color: #fff; }
+.os-tabs .thumb { position: absolute; top: 4px; bottom: 4px; border-radius: 999px; background: var(--accent); transition: all .5s var(--ease); }
 .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
 .steps li { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; display: grid; gap: 12px; align-content: start; min-width: 0; overflow: hidden; box-shadow: var(--shadow); }
 .steps li .n { position: absolute; inset-inline-end: 18px; top: 6px; font-family: var(--font-display); font-weight: 700; font-size: 5rem; line-height: 1; color: color-mix(in srgb, var(--fg) 6%, transparent); }
-.steps .ic { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; color: #fff; background: var(--k); font-size: 1.35rem; box-shadow: 0 8px 20px -8px var(--k); }
+.steps .ic { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; color: #fff; background: var(--accent); font-size: 1.35rem; box-shadow: 0 8px 20px -8px var(--accent); }
 .steps h3 { font-size: 1.1rem; font-weight: 700; }
 .steps p { color: var(--muted); font-size: .93rem; }
 .file { font-family: var(--font-mono); font-size: .8em; background: var(--panel-2); border: 1px solid var(--line); padding: 1px 7px; border-radius: 6px; direction: ltr; unicode-bidi: isolate; overflow-wrap: anywhere; text-decoration: none; }
 a.file:hover { border-color: var(--dim); }
 .note { display: flex; gap: 12px; margin-top: 16px; padding: 14px 18px; border-radius: var(--radius); border: 1px dashed var(--line); color: var(--muted); font-size: .93rem; }
-.note .lucide { font-size: 1.2rem; margin-top: 4px; color: var(--c3); }
+.note .lucide { font-size: 1.2rem; margin-top: 4px; color: var(--accent); }
 .note b { color: var(--fg); font-weight: 600; }
 .tabpanel.enter .steps li { animation: pop .7s var(--ease) both; }
 .tabpanel.enter .steps li:nth-child(2) { animation-delay: .06s; }
@@ -390,7 +396,7 @@ a.file:hover { border-color: var(--dim); }
 .orbit .logo3d { position: absolute; inset: 40px; transform-style: preserve-3d; animation: spin 10s linear infinite; }
 .orbit .logo3d svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .orbit .ring3d { position: absolute; inset: 0; border: 1px solid var(--line); border-radius: 50%; animation: tilt 6s linear infinite; }
-.orbit .ring3d::after { content: ""; position: absolute; top: -5px; left: 50%; width: 10px; height: 10px; border-radius: 50%; background: var(--c3); }
+.orbit .ring3d::after { content: ""; position: absolute; top: -5px; left: 50%; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
 @keyframes spin { to { transform: rotateY(360deg); } }
 @keyframes tilt { from { transform: rotateX(72deg) rotateZ(0); } to { transform: rotateX(72deg) rotateZ(360deg); } }
 .outro h2 { font-size: clamp(2.2rem, 5.6vw, 4.2rem); font-weight: 700; margin-top: 28px; }
@@ -445,7 +451,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space
   <section class="hero" id="hero">
     <div class="wrap hero-in">
       <span class="eyebrow rise" style="--d:.05s"><svg viewBox="0 0 386 386" aria-hidden="true"><circle cx="193" cy="193" r="193" fill="#1b1b1c"/><g fill="#efefef"><rect x="140" y="128" width="47" height="26" rx="13"/><rect x="202" y="128" width="56" height="26" rx="13"/><rect x="155" y="165" width="32" height="26" rx="13"/><rect x="202" y="165" width="91" height="26" rx="13"/><rect x="95" y="202" width="92" height="26" rx="13"/><rect x="202" y="202" width="45" height="26" rx="13"/><rect x="127" y="239" width="60" height="26" rx="13"/><rect x="202" y="239" width="72" height="26" rx="13"/><rect x="192" y="104" width="5" height="183" rx="2.5"/><path d="M194.5 86 L206 108 L183 108 Z"/></g></svg><span data-t="eyebrow">إضافة لأدوبي بريمير برو</span> · <span class="ltr" data-ver>v0.73.2</span></span>
-      <h1 class="rise" style="--d:.15s" data-th="heroH" id="hero-h">المونتاج بقى <span class="kw">أسرع</span> بكتير.</h1>
+      <h1 class="rise" style="--d:.15s" data-th="heroH" id="hero-h">وقت أقل على التايم لاين، ووقت أكتر <span class="kw">للإبداع</span>.</h1>
       <p class="sub rise" style="--d:.3s" data-t="heroSub">٣٠ أداة جوه بريمير برو، شغالة بسلاسة ونتيجتها على التايم لاين على طول.</p>
       <div class="cta rise" style="--d:.45s">
         <a class="btn btn-primary" data-dl="win" href="https://github.com/Gomaaahmed/gom3a-edit-flow-releases/releases/latest"><i data-lucide="monitor"></i><span data-t="win">ويندوز</span> <small data-ver>v0.73.2</small></a>
@@ -555,7 +561,6 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space
         <span data-t="contactH">للتواصل</span>
         <a class="btn btn-ghost btn-sm wa" href="https://wa.me/201141532199?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20GoRender" target="_blank" rel="noopener"><svg class="brand-ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span data-t="wa">واتساب</span></a>
         <a class="btn btn-ghost btn-sm tg" href="https://t.me/+201141532199" target="_blank" rel="noopener"><svg class="brand-ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg><span data-t="tg">تليجرام</span></a>
-        <span class="phone ltr">+20 114 153 2199</span>
       </div>
     </div>
   </section>
@@ -569,7 +574,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space
 <footer>
   <div class="wrap">
     <span data-t="rights">© 2026 GoRender. كل الحقوق محفوظة.</span>
-    <span class="ltr"><a href="https://wa.me/201141532199?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20GoRender" target="_blank" rel="noopener">WhatsApp</a> · <a href="https://t.me/+201141532199" target="_blank" rel="noopener">Telegram</a> · +20 114 153 2199</span>
+    <span class="ltr"><a href="https://wa.me/201141532199?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20GoRender" target="_blank" rel="noopener">WhatsApp</a> · <a href="https://t.me/+201141532199" target="_blank" rel="noopener">Telegram</a></span>
     <span class="ltr">Adobe Premiere Pro · Windows · macOS</span>
   </div>
 </footer>
@@ -593,7 +598,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space
     eyebrow: ['إضافة لأدوبي بريمير برو', 'Extension for Adobe Premiere Pro'],
     heroSub: ['٣٠ أداة جوه بريمير برو، شغالة بسلاسة ونتيجتها على التايم لاين على طول.', '30 tools inside Premiere Pro. Smooth, fast, and straight onto your timeline.'],
     win: ['ويندوز', 'Windows'], mac: ['ماك', 'Mac'],
-    heroH: ['المونتاج بقى <span class="kw">أسرع</span> بكتير.', 'Editing just got <span class="kw">faster</span>.'],
+    heroH: ['وقت أقل على التايم لاين، ووقت أكتر <span class="kw">للإبداع</span>.', 'Less time on the timeline. More time to <span class="kw">create</span>.'],
     tlHint: ['حرّك الماوس على التايم لاين، أو اسحبه بإيدك', 'Move over the timeline to scrub, or drag it'],
     premH: ['شغـالة جوه بريمير، بسلاسة.', 'Runs inside Premiere. Smoothly.'],
     premP: ['GoRender بتتفتح كبانل جنب التايم لاين. مفيش برنامج تاني تفتحه، ولا ملفات ترفعها، ولا export وimport.', 'GoRender opens as a panel next to your timeline. No second app, no uploads, no export and re-import.'],
@@ -623,7 +628,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space
     { id: 'fx', k: 'var(--c1)', icon: 'sparkles', n: ['الحركة والتأثيرات', 'Motion & Effects'] },
     { id: 'audio', k: 'var(--c4)', icon: 'audio-waveform', n: ['الصوت', 'Audio'] },
     { id: 'media', k: 'var(--c5)', icon: 'images', n: ['الميديا والصور', 'Media & Images'] },
-    { id: 'org', k: '#7c8396', icon: 'folder-search', n: ['التنظيم والفحص', 'Organize & Inspect'] }
+    { id: 'org', k: 'var(--c6)', icon: 'folder-search', n: ['التنظيم والفحص', 'Organize & Inspect'] }
   ];
   var catOf = {}; CATS.forEach(function (c) { catOf[c.id] = c; });
   var TOOLS = [
@@ -766,14 +771,14 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space
     var kw = document.querySelector('#hero-h .kw');
     if (!kw || lang === 'en') return;
     clearInterval(stTimer);
-    if (reduce) { kw.textContent = 'أس' + new Array(8).join('\u0640') + 'رع'; return; }
+    if (reduce) { kw.textContent = 'للإب' + new Array(8).join('\u0640') + 'داع'; return; }
     var K = '\u0640', MAX = 7;
-    kw.textContent = 'أس' + new Array(MAX + 1).join(K) + 'رع';
+    kw.textContent = 'للإب' + new Array(MAX + 1).join(K) + 'داع';
     kw.style.minWidth = kw.getBoundingClientRect().width + 'px';
     var n = 0;
-    kw.textContent = 'أسرع';
+    kw.textContent = 'للإبداع';
     stTimer = setInterval(function () {
-      n++; kw.textContent = 'أس' + new Array(n + 1).join(K) + 'رع';
+      n++; kw.textContent = 'للإب' + new Array(n + 1).join(K) + 'داع';
       if (n >= MAX) clearInterval(stTimer);
     }, 70);
   }
