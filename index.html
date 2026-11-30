@@ -652,15 +652,15 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space
     ['fx', 'zap', 'fl', ['فلاش', 'Flash'], ['فلاش ضوء على القطعة مع صوت.', 'A light flash on the cut, with sound.']],
     ['fx', 'layers', 'gl', ['زجاج', 'Glass'], ['لوح زجاج سايل فوق الفيديو بنص وأيقونة.', 'A liquid glass panel over the video, with text and an icon.']],
     ['fx', 'gallery-horizontal-end', 'cr', ['كاروسيل 3D', '3D Carousel'], ['صور وفيديوهات على كاروسيل بيلف.', 'Pictures and videos on a turning carousel.']],
+    ['fx', 'map', 'mj', ['رحلة على الخريطة', 'Map Journey'], ['رحلة من بلد لبلد على خريطة حقيقية: طيارة أو عربية أو مركب أو قطر، والكاميرا بتتابعها وتنزل على التايم لاين.', 'A journey from country to country on a real map: plane, car, ship or train, with the camera following, placed on your timeline.']],
     ['fx', 'chart-spline', 'mv', ['منحنى الحركة', 'Motion Curve'], ['منحنى على الكيفريمز.', 'A curve on your keyframes.']],
     ['audio', 'audio-waveform', 'rh', ['الإيقاع', 'Rhythm'], ['بيلاقي ضربات الموسيقى ويحط ماركرز عليها.', 'Finds the beats in the music and adds markers.']],
     ['media', 'eraser', 'rb', ['شيل الخلفية', 'Remove Background'], ['بيقص الشخص من فريم أو كليب كامل، وفيه فرشاة للحواف.', 'Cuts the person out of a frame or a whole clip, with a brush for edges.']],
     ['media', 'images', 'im', ['الصور واللوجوهات', 'Images & Logos'], ['بيجهّز الصور على جهازك وينزّلها على التايم لاين.', 'Prepares images on your computer and places them on the timeline.']],
-    ['media', 'download', 'dl', ['تنزيل للمشروع', 'Download to Project'], ['بينزّل من إنستجرام وتيك توك وX للمشروع.', 'Downloads from Instagram, TikTok and X into your project.']],
+    ['media', 'download', 'dl', ['تنزيل للمشروع', 'Download to Project'], ['بينزّل من يوتيوب وإنستجرام وتيك توك وX للمشروع، أو جزء بس من الفيديو.', 'Downloads from YouTube, Instagram, TikTok and X into your project, or just a part of the video.']],
     ['media', 'clipboard-paste', 'pa', ['لصق على التايم لاين', 'Paste to Timeline'], ['بتنسخ وتدوس وينزل عند الـ Playhead.', 'Copy, click, and it lands at the playhead.']],
     ['org', 'search', 'se', ['البحث والماركرز', 'Search & Markers'], ['بيدوّر على كلمة ويحط ماركر.', 'Finds a word and drops a marker on it.']],
-    ['org', 'trash-2', 'cl', ['تنظيف المشروع', 'Project Cleanup'], ['بيلاقي الميديا اللي مش مستخدمة والفولدرات الفاضية.', 'Finds unused media and empty folders.']],
-    ['org', 'scan-eye', 'in', ['فحص التايم لاين', 'Timeline Inspector'], ['بيعرض التراكات والمحدد، قراءة فقط.', 'Shows tracks and the selection, read-only.']],
+    ['org', 'folder-search', 'cl', ['تنظيم المشروع', 'Organise Project'], ['بيلاقي الملفات المفقودة والزيادة، وبيجمّع الميديا كلها جنب المشروع.', 'Finds missing and unused files, and collects all the media next to the project.']],
     ['org', 'frame', 'sz', ['المناطق الآمنة', 'Safe Zones'], ['حدود تيك توك وريلز وشورتس.', 'TikTok, Reels and Shorts guides.']]
   ];
 
@@ -693,6 +693,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space
     rh: function () { var s = ''; [12, 28, 44, 60, 76, 92].forEach(function (x, i) { s += '<span class="rh-mk" style="left:' + x + '%;--i:' + i + '"></span>'; }); return '<div class="rh-wave wave" style="--k:var(--c4)">' + bars(44, null, 8) + '</div>' + s; },
     rb: function () { return '<div class="rb-checker"></div><div class="rb-bg"></div>' + person('rb-person') + '<span class="rb-brush"></span>'; },
     im: function () { return '<div class="im-row"></div>' + ['var(--c1)', 'var(--c3)', 'var(--c2)'].map(function (k, i) { return '<span class="im-tile" style="--k:' + k + ';--i:' + i + ';left:' + (12 + i * 26) + '%"></span>'; }).join(''); },
+    mj: function () { return '<svg class="full" viewBox="0 0 160 90"><rect width="160" height="90" fill="#d9c7a1"/><path d="M0 14 C30 6 52 22 74 18 S120 4 160 12 V58 C140 52 128 70 104 66 S70 82 46 74 S12 80 0 70 Z" fill="#efe3c4" stroke="#b79e6c" stroke-width=".6"/><path d="M74 18 L78 60 M104 66 L112 14" stroke="#b79e6c" stroke-width=".5" fill="none"/><path d="M34 56 Q80 6 128 40" fill="none" stroke="#c0392b" stroke-width="1.8" stroke-dasharray="4 3"><animate attributeName="stroke-dashoffset" from="28" to="0" dur="1.6s" repeatCount="indefinite"/></path><circle cx="34" cy="56" r="3" fill="#c0392b"/><circle cx="128" cy="40" r="3" fill="#c0392b"/><text x="80" y="30" font-size="11" text-anchor="middle" fill="#2b2b2b">✈</text></svg>'; },
     dl: function () { return '<div class="dl-src"><span style="background:linear-gradient(45deg,#f2a93b,#ec5f8c,#8f7cf8)">IG</span><span style="background:#111;border:1px solid #333">TT</span><span style="background:#000;border:1px solid #333">X</span></div><span class="dl-file"></span><span class="dl-bin"><i data-lucide="folder-down"></i><small>Downloads</small></span>'; },
     pa: function () { return '<span class="pa-ic"><i data-lucide="clipboard-paste"></i></span><div class="pa-tr" style="top:36%"></div><div class="pa-tr" style="top:58%"><span class="clip" style="--k:var(--c5);left:2%;width:70%"></span></div><span class="pa-clip"></span><span class="pa-ph"></span>'; },
     se: function () { return '<div class="se-bar"><i data-lucide="search"></i><span>المونتاج</span></div><div class="track" style="top:66%"><span class="clip" style="--k:var(--c2);left:0;width:100%"></span></div>' + [18, 41, 63, 82].map(function (x, i) { return '<span class="se-mk" style="left:' + x + '%;--i:' + i + '"></span>'; }).join(''); },
@@ -928,7 +929,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space
     if (fw) fw.textContent = 'GoRender-Windows-' + ver + '.zip';
     if (fm) fm.textContent = 'GoRender-Mac-' + ver + '.zip';
   }
-  applyVersion('v0.73.2');
+  applyVersion('v0.73.3');
   if (window.fetch) {
     fetch('https://api.github.com/repos/Gomaaahmed/gom3a-edit-flow-releases/releases?per_page=5')
       .then(function (r) { if (!r.ok) throw 0; return r.json(); })
